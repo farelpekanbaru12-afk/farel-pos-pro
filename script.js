@@ -410,3 +410,6 @@ function exportExcel(){
         "Laporan-Penjualan.xlsx"
     );
 }
+if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.register("sw.js");
+}
