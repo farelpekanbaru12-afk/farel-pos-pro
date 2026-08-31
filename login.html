@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login Farel POS</title>
+
+<style>
+body{
+    font-family:Arial;
+    background:#1e1e1e;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+
+.box{
+    background:#2d2d2d;
+    padding:30px;
+    border-radius:10px;
+    width:300px;
+}
+
+h2{
+    color:white;
+    text-align:center;
+}
+
+input{
+    width:100%;
+    padding:10px;
+    margin:10px 0;
+    box-sizing:border-box;
+}
+
+button{
+    width:100%;
+    padding:10px;
+    background:#4CAF50;
+    color:white;
+    border:none;
+}
+</style>
+
+</head>
+<body>
+
+<div class="box">
+
+<h2>🔐 Login Admin</h2>
+
+<input type="text" id="username" placeholder="Username">
+
+<input type="password" id="password" placeholder="Password">
+
+<button onclick="login()">
+Login
+</button>
+
+</div>
+
+<script>
+
+function login(){
+
+    let user =
+        document.getElementById("username").value;
+
+    let pass =
+        document.getElementById("password").value;
+
+    if(user === "admin" && pass === "123456"){
+
+        window.location.href =
+            "index.html";
+
+    }else{
+
+        alert("Username atau Password salah!");
+    }
+}
+
+</script>
+
+<script>
+function login(){
+
+    let username =
+    document.getElementById("username").value;
+
+    let password =
+    document.getElementById("password").value;
+
+    if(
+        username === "admin" &&
+        password === "12345"
+    ){
+        window.location.href =
+        "index.html";
+    }else{
+        alert("Username atau Password salah!");
+    }
+}
+</script>
+</body>
+</html>

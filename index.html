@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Farel POS Pro</title>
+
+<link rel="stylesheet" href="style.css">
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+</head>
+<body>
+
+<div class="container">
+
+    <h1>🛒 Farel POS PRO</h1>
+
+    <div class="dashboard">
+
+        <div class="card">
+            <h2 id="totalProdukCard">0</h2>
+            <p>Total Produk</p>
+        </div>
+
+        <div class="card">
+            <h2 id="totalItemCard">0</h2>
+            <p>Total Item</p>
+        </div>
+
+        <div class="card">
+            <h2 id="pendapatanCard">Rp 0</h2>
+            <p>Pendapatan</p>
+        </div>
+<div class="card">
+    <h2 id="stokKritis">0</h2>
+    <p>Stok Kritis</p>
+</div>
+    </div>
+
+    <input type="text" id="nama" placeholder="Nama Produk">
+    <input type="number" id="harga" placeholder="Harga Produk">
+    <input type="number" id="jumlah" placeholder="Jumlah Produk">
+    <input type="number" id="stok" placeholder="Stok Produk">
+    <input type="text" id="foto" placeholder="Link Foto Produk">
+
+    <button onclick="tambahProduk()">
+        Tambah Produk
+    </button>
+
+    <input
+        type="text"
+        id="cari"
+        placeholder="🔍 Cari Produk..."
+        onkeyup="cariProduk()"
+    >
+
+    <table>
+        <thead>
+            <tr>
+                <th>Foto</th>
+<th>Produk</th>
+<th>Harga</th>
+<th>Jumlah</th>
+<th>Stok</th>
+<th>Status</th>
+<th>Subtotal</th>
+<th>Aksi</th>
+            </tr>
+        </thead>
+
+        <tbody id="tabelProduk"></tbody>
+    </table>
+
+    <h2 class="total">
+        Total Belanja:
+        Rp <span id="total">0</span>
+    </h2>
+
+    <button onclick="resetData()">
+        🗑 Hapus Semua Data
+    </button>
+
+    <button onclick="cetakStruk()">
+        🖨 Cetak Struk
+    </button>
+<input type="number" id="bayar" placeholder="Uang Pembeli">
+
+<h2>
+    Kembalian:
+    Rp <span id="kembalian">0</span>
+</h2>
+
+<button onclick="hitungKembalian()">
+    Hitung Kembalian
+</button>
+    <button onclick="selesaikanTransaksi()">
+    ✅ Selesaikan Transaksi
+</button>
+
+<button onclick="logout()">
+    🚪 Logout
+</button>
+<button onclick="exportExcel()">
+    📊 Export Excel
+</button>
+<button onclick="downloadPDF()">
+    📄 Download PDF
+</button>
+    <div class="grafik-box">
+        <canvas id="salesChart"></canvas>
+    </div>
+
+</div>
+
+
+<h2>📋 Riwayat Transaksi</h2>
+
+<table>
+    <thead>
+        <tr>
+            <th>No</th>
+            <th>Tanggal</th>
+            <th>Total</th>
+        </tr>
+    </thead>
+
+    <tbody id="riwayatTransaksi"></tbody>
+</table>
+<script src="script.js"></script>
+
+</body>
+</html>
